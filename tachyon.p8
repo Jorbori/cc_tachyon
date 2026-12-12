@@ -381,7 +381,7 @@ player={
 		else
 			-- x movement
 			local maxrun=1
-			local accel=this.is_ice(0,1) and 0.05 or on_ground and 0.6 or 0.4
+			local accel=on_ground and 0.6 or 0.4
 			local deccel=0.15
 
 			-- set x speed
@@ -398,7 +398,7 @@ player={
 			local maxfall=2
 
 			-- wall slide
-			if h_input~=0 and this.is_solid(h_input,0) and not this.is_ice(h_input,0) then
+			if h_input~=0 and this.is_solid(h_input,0) then
 				maxfall=0.4
 				-- wall slide smoke
 				if rnd"10"<2 then
@@ -427,10 +427,8 @@ player={
 						psfx"2"
 						this.jbuffer=0
 						this.spd=vector(wall_dir*(-1-maxrun),-2)
-						if not this.is_ice(wall_dir*3,0) then
-							-- wall jump smoke
-							this.init_smoke(wall_dir*6)
-						end
+						-- wall jump smoke
+						this.init_smoke(wall_dir*6)
 					end
 				end
 			end
