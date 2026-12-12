@@ -149,10 +149,20 @@ function _update()
 		lvl_on_off_cooldown = lvl_on_off_cooldown - 1
 	end
 
+	lvl_on_off=set_lvl_on_off
+
 	-- update each object
 	foreach(objects,function(obj)
-		obj.move(obj.spd.x,obj.spd.y,0);
-		(obj.type.update or stat)(obj)
+		if obj.type ~= laser then
+			obj.move(obj.spd.x,obj.spd.y,0);
+			(obj.type.update or stat)(obj)
+		end
+	end)
+
+	foreach(objects,function(obj)
+		if obj.type == laser then
+			(obj.type.update or stat)(obj)
+		end
 	end)
 
 	--move camera to player
@@ -710,7 +720,7 @@ on_off_switch={
 
 function switch_on_off()
 	if lvl_on_off_cooldown == 0 then
-		lvl_on_off = not lvl_on_off
+		set_lvl_on_off = not set_lvl_on_off
 		lvl_on_off_cooldown = 10
 	end
 end
@@ -765,9 +775,9 @@ laser={
 	update=function(this)
 		this.active=this.col_type==1 or (this.col_type==2 and lvl_on_off) or (this.col_type==3 and not lvl_on_off)
 		if this.active then
-			laser_search(this)
 			local hit = this.player_here()
 			if hit then kill_player(hit) end
+			laser_search(this)
 		end
 	end,
 	draw=function(this)
@@ -1368,6 +1378,7 @@ function load_level(id)
 	lvl_pw,lvl_ph=lvl_w*8,lvl_h*8
 
 	--set on/off state
+	set_lvl_on_off=true
 	lvl_on_off=true
 	lvl_on_off_cooldown=0
 
