@@ -783,10 +783,18 @@ function laser_search(obj)
 	local dist=0
 	while(true) do
 		dist=dist+8
-		obj.hitbox=make_laser_hitbox(obj.dir, dist)
-		if obj.is_solid(0, 0) then break end
+		obj.hitbox=make_temp_hitbox(obj.dir, dist)
+		if obj.is_solid(0, 0) and not obj.is_ice(0, 0) then break end
 	end
 	obj.hitbox=make_laser_hitbox(obj.dir, dist)
+end
+
+function make_temp_hitbox(dir, dist)
+	local sub_dist = dist-8
+	if dir==0 then return {x=2, y=-1-sub_dist, w=4, h=8}
+	elseif dir==1 then return {x=8+sub_dist, y=2, w=8, h=4}
+	elseif dir==2 then return {x=2, y=8+sub_dist, w=4, h=8}
+	elseif dir==3 then return {x=-1-sub_dist, y=2, w=8, h=4} end
 end
 
 function make_laser_hitbox(dir, dist)
