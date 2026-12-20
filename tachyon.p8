@@ -1459,6 +1459,9 @@ function load_level(id)
 			end
 		end
 	end
+
+	-- visuals
+	if id > 24 then bg_col,cloud_col=142,9 end
 end
 
 --replace mapdata with hex
@@ -1711,6 +1714,8 @@ menuitem(1,"practice mod", function()
     delay_restart=0
     dead_particles={}
     level_globals(lvl)
+	if lvl > 24 then bg_col,cloud_col=142,9
+	else bg_col,cloud_col=134,5 end
     _load_level(lvl)
     music(-1)
   end
