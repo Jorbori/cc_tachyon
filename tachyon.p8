@@ -927,6 +927,7 @@ end
 key={
 	update=function(this)
 		this.spr=flr(9.5+sin(frames/30))
+		if frames==18 then
 			this.flip.x=not this.flip.x
 		end
 		if this.player_here() then
